@@ -1,0 +1,27 @@
+import type { TherapyRowDTO } from '../../../../generated';
+import type { TFields } from '../../../../libraries/formDataHandling/types';
+
+interface ITherapyProps {
+	fields: TFields<TherapyFormFieldName>;
+	onSubmit: (therapy: TherapyRowDTO) => void;
+	submitButtonLabel: string;
+	resetButtonLabel: string;
+	isLoading: boolean;
+	shouldResetForm: boolean;
+	creationMode: boolean;
+	resetFormCallback: () => void;
+}
+
+export type TherapyProps = ITherapyProps;
+
+export type TherapyFormFieldName =
+	| 'medicalId'
+	| 'qty'
+	| 'nbDays'
+	| 'nbWeeks'
+	| 'nbMonths'
+	| 'freqInDay'
+	| 'freqInPeriod'
+	| 'startDate'
+	| 'endDate'
+	| 'note';

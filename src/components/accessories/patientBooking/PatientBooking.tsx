@@ -1,0 +1,59 @@
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useAppSelector } from '~/libraries/hooks/redux';
+import { scrollToElement } from '../../../libraries/uiUtils/scrollToElement';
+import BookingForm from './bookingForm/BookingForm';
+import { initialFields } from './consts';
+import './styles.scss';
+import type { TBookingTransitionState } from './types';
+
+const PatientBooking = () => {
+	const { t } = useTranslation();
+	const infoBoxRef = useRef<HTMLDivElement>(null);
+	const [shouldResetForm, setShouldResetForm] = useState(false);
+	const [bookingTransitionState, setActivityTransitionState] =
+		useState<TBookingTransitionState>('IDLE');
+
+	const { isLoading, hasFailed } = useAppSelector((_state) => ({
+		isLoading: false,
+		hasSucceeded: true,
+		hasFailed: false,
+	}));
+
+	useEffect(() => {
+		if (hasFailed) {
+			scrollToElement(infoBoxRef.current);
+		}
+	}, [hasFailed]);
+
+	useEffect(() => {
+		if (bookingTransitionState === 'TO_RESET') {
+			// dispatch(createBookingReset());
+			setShouldResetForm(true);
+		}
+	}, [bookingTransitionState]);
+
+	const onSubmit = (_booking: any) => {
+		setShouldResetForm(false);
+		// dispatch(createBooking(booking));
+	};
+
+	const resetFormCallback = () => {
+		setShouldResetForm(false);
+		setActivityTransitionState('IDLE');
+		scrollToElement(null);
+	};
+	return (
+		<BookingForm
+			fields={initialFields}
+			onSubmit={onSubmit}
+			submitButtonLabel={t('booking.saveform')}
+			resetButtonLabel={t('common.reset')}
+			shouldResetForm={shouldResetForm}
+			resetFormCallback={resetFormCallback}
+			isLoading={isLoading}
+		/>
+	);
+};
+
+export default PatientBooking;
