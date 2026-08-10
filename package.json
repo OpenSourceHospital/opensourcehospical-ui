@@ -141,7 +141,7 @@
 		"cypress-file-upload": "^5.0.8",
 		"cypress-vite": "^1.8.0",
 		"eslint-plugin-cypress": "^5.2.0",
-		"msw": "^2.12.7",
+		"msw": "^2.15.0",
 		"openapi-msw": "^2.0.0",
 		"openapi-typescript": "^7.10.1",
 		"prop-types": "^15.8.1",
