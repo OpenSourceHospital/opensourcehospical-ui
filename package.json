@@ -54,7 +54,7 @@
 		"formik": "^2.4.9",
 		"i18next": "^25.7.3",
 		"i18next-browser-languagedetector": "^8.2.0",
-		"immer": "^11.0.1",
+		"immer": "^11.1.16",
 		"jquery": "^3.7.1",
 		"jwt-decode": "^4.0.0",
 		"lodash": "^4.17.21",
